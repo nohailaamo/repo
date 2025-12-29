@@ -1,0 +1,33 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lowerCaseServiceId: true
+      routes:
+        - id: keynote
+          uri: lb://keynote-service
+          predicates:
+            - Path=/api/keynotes/**
+          filters:
+            - StripPrefix=1
+        - id: conference
+          uri: lb://conference-service
+          predicates:
+            - Path=/api/conferences/**
+          filters:
+            - StripPrefix=1
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
